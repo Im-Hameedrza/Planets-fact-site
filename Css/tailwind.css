@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "antonio";
+  src: url("../assets/fonts/Antonio-Medium.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "spartan-Regular";
+  src: url("../assets/fonts/Spartan-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "spartan-bold";
+  src: url("../assets/fonts/Spartan-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  h1 {
+    @apply font-[antonio] text-[80px] leading-[103px];
+  }
+
+  h2 {
+    @apply font-[antonio] text-[40px] leading-[52px] tracking-[-1.5px];
+  }
+
+  h3 {
+    @apply font-[spartan-bold] text-[12px] leading-[25px] tracking-[2.6px];
+  }
+
+  h4 {
+    @apply font-[spartan-bold] text-[11px] leading-[25px] tracking-[1px];
+  }
+
+  body {
+    @apply font-[spartan-Regular] text-[14px] leading-[25px];
+  }
+  html {
+    --planet: #419ebb;
+  }
+}
+@layer components {
+  @media (max-width: 767px) {
+    .btn-m-active {
+      border-bottom: 4px solid var(--planet);
+      padding-left: 0.5rem; /* px-2 */
+      padding-right: 0.5rem; /* px-2 */
+    }
+  }
+
+  .btn-m-nactive {
+    @apply max-[767px]:opacity-50;
+  }
+
+  .menu-closed {
+    @apply pointer-events-none -translate-y-4 opacity-0;
+  }
+
+  .menu-open {
+    @apply pointer-events-auto translate-y-0 opacity-100;
+  }
+
+  @media (min-width: 768px) {
+    .btn-active {
+      background-color: var(--planet);
+    }
+  }
+
+  .btn-nactive {
+    @apply opacity-50 hover:bg-[#D8D8D8] md:bg-transparent;
+  }
+}
